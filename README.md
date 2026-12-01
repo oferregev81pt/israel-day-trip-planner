@@ -54,6 +54,25 @@ To upload a file instead, choose **Add** > **Upload plugin** and select a `.zip`
 git archive --format=zip -o israel-day-trip-planner.zip HEAD
 ```
 
+### Cowork: allow network access for the full map
+
+When it builds the map page, the skill's script downloads map tiles and looks up coordinates. Cowork may block those requests. To allow them, open **Settings** > **Capabilities**, turn on **Allow network egress**, and either set **Domain allowlist** to **All domains** (any host becomes reachable, so weigh that first) or keep a narrower setting and add these under **Additional allowed domains**:
+
+```
+tile.openstreetmap.org
+tile.opentopomap.org
+a.tile.opentopomap.org
+b.tile.opentopomap.org
+c.tile.opentopomap.org
+nominatim.openstreetmap.org
+photon.komoot.io
+overpass-api.de
+unpkg.com
+cdnjs.cloudflare.com
+```
+
+On Team and Enterprise plans an admin sets this in **Organization settings** > **Capabilities**. See [Cowork network access](https://claude.com/docs/cowork/guide/network-access). Without it you still get the plan and a simpler page whose map loads online in a regular browser.
+
 ## Use it
 
 Ask in plain language, and Claude picks up the skill:

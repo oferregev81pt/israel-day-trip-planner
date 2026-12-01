@@ -56,6 +56,11 @@ In chat, give a short summary first: the timeline and 2–4 key caveats. Then bu
 ## 4. The page (the deliverable)
 One self-contained `index.html`, mobile-first (max-width about 760px). Generate it with a small Python `build.py` that injects the stop data and map tiles into a template, so later edits are quick rebuilds.
 
+**Check the environment first.** Sandboxes such as Claude Cowork may block network access from scripts, even when web search works. Before writing `build.py`, request one tile from each tile server, one geocoding query and the Leaflet files with short timeouts, then pick a route:
+- **All reachable:** build as described below.
+- **Something blocked:** don't retry in a loop or try to get around the block. Tell the user in one short message which hosts are blocked and that they can allow them (in Cowork: Settings → Capabilities → network egress and domain allowlist; on Team and Enterprise plans an admin does this). If they can't or don't want to, build the page anyway with live tile URLs and Leaflet from the CDN, deliver it as an HTML file, and say that the map needs an internet connection and a regular browser (an in-app preview may show it blank). Take coordinates from search results, and mark unconfirmed ones `approx:true`.
+- **No way to run code:** give the plan in chat, with a Google Maps link for each stop.
+
 **Structure**
 1. Header: small kicker (trip type · region), title, a subline (date, departure time, "tap a point to read about it and navigate"), and fact chips (distance, weather, sunset, group).
 2. Filter chips, one per section with a coloured dot, plus "All".
@@ -97,6 +102,7 @@ Trail lines: trace them on a stitched topo image and convert pixels to lat/lng. 
 - Adapt the tone and content to the group: kid-friendly framing for families, depth for history buffs.
 
 ## 5. Verify, then deliver
+- If a headless browser can't be installed or run, skip the render check, check the data and links in code, and tell the user the page wasn't visually checked. Otherwise:
 - Render with a headless browser (e.g. Playwright) at about 400×860. Check the initial view, tap one list card (the sheet should open and the map fly to the stop), toggle the zoom button, and look for console errors. Look at the screenshots and fix overlaps, blank tiles and wrong zoom.
 - Deliver it as a new **private** artifact or page if the environment supports that (icon "map"). Otherwise send the HTML file.
 - Updates: rebuild and republish the same page. If the page has already been shared publicly, ask before overwriting it, or publish a new private copy.
