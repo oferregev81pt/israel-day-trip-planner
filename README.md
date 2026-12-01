@@ -1,7 +1,5 @@
 # Israel Day-Trip Planner: a Claude plugin
 
-<img src=".claude-plugin/icon.png" alt="" width="96">
-
 Turn a trip idea into a researched, realistic one-day plan, delivered as a single mobile-friendly map page you can use in the field.
 
 Built for Israel (Nature and Parks Authority notices, the *3639 hotline, coffeetrail.co.il), but it works for day trips anywhere and in any language. Hebrew and Arabic pages are built right-to-left.
@@ -142,7 +140,6 @@ On claude.ai, use the plugin's menu in **Customize > Plugins** to disable or rem
 .claude-plugin/
   plugin.json          plugin manifest (bump "version" on each release)
   marketplace.json     lets this repo be added as a marketplace
-  icon.png
 skills/
   israel-day-trip-planner/
     SKILL.md           the skill's instructions
