@@ -1,0 +1,17 @@
+{
+  "name": "israel-day-trip-planner",
+  "owner": {
+    "name": "Ofer Regev",
+    "url": "https://theaipmhub.com"
+  },
+  "metadata": {
+    "description": "Claude plugin for planning day trips with a mobile map page, built for Israel."
+  },
+  "plugins": [
+    {
+      "name": "israel-day-trip-planner",
+      "source": "./",
+      "description": "Plan a day trip and get a mobile map page with a timeline, stop cards and Google Maps / Waze navigation."
+    }
+  ]
+}
