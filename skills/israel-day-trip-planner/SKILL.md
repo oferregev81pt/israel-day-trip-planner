@@ -58,7 +58,7 @@ One self-contained `index.html`, mobile-first (max-width about 760px). Generate 
 
 **Check the environment first.** Sandboxes such as Claude Cowork may block network access from scripts, even when web search works. Before writing `build.py`, request one tile from each tile server, one geocoding query and the Leaflet files with short timeouts, then pick a route:
 - **All reachable:** build as described below.
-- **Something blocked:** don't retry in a loop or try to get around the block. Tell the user in one short message which hosts are blocked and that they can allow them (in Cowork: Settings → Capabilities → network egress and domain allowlist; on Team and Enterprise plans an admin does this). If they can't or don't want to, build the page anyway with live tile URLs and Leaflet from the CDN, deliver it as an HTML file, and say that the map needs an internet connection and a regular browser (an in-app preview may show it blank). Take coordinates from search results, and mark unconfirmed ones `approx:true`.
+- **Something blocked:** don't retry in a loop or try to get around the block. Tell the user in one short message which hosts are blocked and that they can allow them (in Cowork: Settings → Capabilities → Additional allowed domains; on Team and Enterprise plans an admin does this). Ask only for the specific hosts this page needs (the tile servers, the geocoders and cdnjs.cloudflare.com), never for all domains or a wildcard. If they can't or don't want to, build the page anyway with live tile URLs and Leaflet from cdnjs.cloudflare.com, deliver it as an HTML file, and say that the map needs an internet connection and a regular browser (an in-app preview may show it blank). Take coordinates from search results, and mark unconfirmed ones `approx:true`.
 - **No way to run code:** give the plan in chat, with a Google Maps link for each stop.
 
 **Structure**
@@ -90,7 +90,7 @@ Links:
 - Download the tiles in the workspace and inline them as base64, through a custom `L.TileLayer.extend({getTileUrl})` that returns `TILES["z/x/y"]` or a blank gif.
 - Use OpenStreetMap tiles for the region (low zooms for the whole drive, up to about z14 for a compact area) and OpenTopoMap for hiking areas (z13–15; z16 is usually too heavy).
 - Re-encode the tiles as JPEG or WEBP at quality about 72, and keep the page under about 6 MB.
-- Inline leaflet.css; load leaflet.js from a CDN.
+- Inline leaflet.css; load leaflet.js from cdnjs.cloudflare.com. Get both files from that host only.
 - Use a polite User-Agent and a small thread pool. When a places tool doesn't give coordinates, use Nominatim, Photon or Overpass, with pauses between geocoding calls.
 - If the tile servers can't be reached, fall back to live tile URLs and say so.
 

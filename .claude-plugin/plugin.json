@@ -1,6 +1,6 @@
 {
   "name": "israel-day-trip-planner",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Plan any day trip (hike, city day, heritage or memorial route, family outing): asks who it's for, researches openings and hours, then delivers a mobile map page with a timeline, stop cards and one-tap navigation.",
   "author": { "name": "Ofer Regev", "url": "https://theaipmhub.com" },
   "homepage": "https://github.com/oferregev81pt/israel-day-trip-planner",

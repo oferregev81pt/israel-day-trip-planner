@@ -54,7 +54,7 @@ git archive --format=zip -o israel-day-trip-planner.zip HEAD
 
 ### Cowork: allow network access for the full map
 
-When it builds the map page, the skill's script downloads map tiles and looks up coordinates. Cowork may block those requests. To allow them, open **Settings** > **Capabilities**, turn on **Allow network egress**, and either set **Domain allowlist** to **All domains** (any host becomes reachable, so weigh that first) or keep a narrower setting and add these under **Additional allowed domains**:
+When it builds the map page, the skill's script downloads map tiles and looks up coordinates. Cowork may block those requests. To allow them, open **Settings** > **Capabilities**, turn on **Allow network egress**, set **Domain allowlist** to **None**, and add only these hosts under **Additional allowed domains**:
 
 ```
 tile.openstreetmap.org
@@ -65,7 +65,6 @@ c.tile.opentopomap.org
 nominatim.openstreetmap.org
 photon.komoot.io
 overpass-api.de
-unpkg.com
 cdnjs.cloudflare.com
 ```
 
